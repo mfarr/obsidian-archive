@@ -9,6 +9,7 @@ import type {
  * These are composed into the plugin's overall DEFAULT_SETTINGS.
  */
 export const AUTO_ARCHIVE_DEFAULT_SETTINGS: Partial<SimpleArchiverSettings> = {
+	autoArchiveEnabled: true,
 	autoArchiveRules: [],
 	autoArchiveFrequency: 60,
 	autoArchiveStartupDelaySeconds: 30,
