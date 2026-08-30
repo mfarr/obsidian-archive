@@ -69,6 +69,11 @@ export class AutoArchiveService {
 		}
 
 		const settings = this.getSettings();
+
+		if (!settings.autoArchiveEnabled) {
+			return;
+		}
+
 		const startupDelayMs = settings.autoArchiveStartupDelaySeconds * 1000;
 
 		this.startupAutoArchiveTimeout = window.setTimeout(() => {
@@ -187,6 +192,11 @@ export class AutoArchiveService {
 		}
 
 		const settings = this.getSettings();
+
+		if (!settings.autoArchiveEnabled) {
+			return;
+		}
+
 		const intervalMs = settings.autoArchiveFrequency * 60 * 1000;
 		this.autoArchiveInterval = window.setInterval(() => {
 			void this.processAutoArchiveRules().catch((error) => {
@@ -208,6 +218,10 @@ export class AutoArchiveService {
 	}
 
 	async processAutoArchiveRules(): Promise<void> {
+		if (!this.getSettings().autoArchiveEnabled) {
+			return;
+		}
+
 		if (this.isProcessingAutoArchiveRules) {
 			console.warn(
 				"Auto-archive cycle skipped because a previous cycle is still running.",
@@ -448,8 +462,12 @@ export class AutoArchiveService {
 	setupContextMenu(workspace: Workspace, plugin: SimpleArchiver): void {
 		plugin.registerEvent(
 			workspace.on("file-menu", (menu, file) => {
-				// Only show for folders
+				// Only show for folders, and only while auto-archive is enabled
 				if (!(file instanceof TFolder)) {
+					return;
+				}
+
+				if (!this.getSettings().autoArchiveEnabled) {
 					return;
 				}
 

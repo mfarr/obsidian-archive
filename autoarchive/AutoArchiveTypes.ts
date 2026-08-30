@@ -15,6 +15,7 @@ export interface AutoArchiveRule {
 
 export interface SimpleArchiverSettings {
 	archiveFolder: string;
+	autoArchiveEnabled: boolean;
 	autoArchiveRules: AutoArchiveRule[];
 	autoArchiveFrequency: number;
 	autoArchiveStartupDelaySeconds: number;

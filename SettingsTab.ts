@@ -95,6 +95,26 @@ export class SimpleArchiverSettingsTab extends PluginSettingTab {
 	}
 
 	private displayAutoArchiveSettings(containerEl: HTMLElement): void {
+		new Setting(containerEl)
+			.setName("Enable auto-archive")
+			.setDesc(
+				"Automatically archive files based on rules.",
+			)
+			.addToggle((toggle) =>
+				toggle
+					.setValue(this.plugin.settings.autoArchiveEnabled)
+					.onChange(async (value) => {
+						this.plugin.settings.autoArchiveEnabled = value;
+						await this.plugin.saveSettings();
+						this.autoArchiveService.scheduleAutoArchive();
+						this.display();
+					}),
+			);
+
+		if (!this.plugin.settings.autoArchiveEnabled) {
+			return;
+		}
+
 		const frequencySetting = new Setting(containerEl)
 			.setName("Auto-archive frequency")
 			.setDesc("How often to check and process auto-archive rules");
